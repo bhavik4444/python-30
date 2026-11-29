@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Secrets / local config
+.env
+
+# Tool caches (pytest, ruff)
+.pytest_cache/
+.ruff_cache/
