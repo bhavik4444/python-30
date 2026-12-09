@@ -148,42 +148,9 @@ git init                                        # creates the empty .git/ databa
 
 ### Branching
 
-#### Branches in 5 commands
+Branching, merging, conflicts and pull requests are covered in [Session 2](session_2.md).
 
-**The idea:** a branch is a sticky note on a commit. You work on a branch so `main` stays safe, then merge it back once the work is done.
-
-```bash
-git switch -c add-stats    # make a branch and move onto it
-# ...edit, add, commit as usual...
-git switch main            # go back (your folder changes to main's version)
-git merge add-stats        # bring the branch's commits into main
-git branch -d add-stats    # delete the sticky note (the commits stay)
-```
-
-> **The one rule:** a commit moves forward only the branch you're on.
-
-#### Two kinds of merge
-
-| Situation | What Git does |
-|-----------|---------------|
-| `main` didn't change since you branched | **Fast-forward** — Git just slides `main` forward, and no new commit is made |
-| Both branches changed | Git combines the changes into a **merge commit** |
-
-#### Conflicts
-
-A conflict happens when both branches changed the **same line**. Git marks it in the file:
-
-```text
-<<<<<<< HEAD
-main's version
-=======
-branch's version
->>>>>>> add-stats
-```
-
-Edit the file to the version you want, **delete the markers**, then run `git add` and `git commit`.
-
-#### GitHub
+### GitHub
 
 A **remote** is just a copy of your `.git` database on another computer.
 
@@ -196,14 +163,7 @@ git push                                             # send new commits to origi
 
 `git push` uploads only the commits GitHub doesn't have yet. Since everything is named by hash, Git knows exactly which ones are missing.
 
-**Branches with GitHub:**
-
-1. `git push -u origin add-stats` — upload the branch
-2. Open a **pull request** on GitHub
-3. Merge it there
-4. Back on your laptop: `git switch main` and `git pull`
-
-#### Commit messages
+### Commit messages
 
 - Write each one as an **instruction** saying what the commit does: `Add uv project with numpy`, not `changes`.
 - Keep it to **one logical change per commit**.

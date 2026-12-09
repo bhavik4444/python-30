@@ -8,7 +8,7 @@
 ## Study first (15 min)
 
 - [ ] **[Learn Git Branching](https://learngitbranching.js.org/)** — an interactive visual game. Do **Main → Introduction Sequence, levels 1–4** (commits, branches, merging, rebasing). You see the commit graph move as you type, which is the best way to build the picture in your head.
-- [ ] Reread the short branch notes in [Session 1 → Branching](session_1.md#branching).
+- [ ] Reread [Session 1 → Under the hood](session_1.md#under-the-hood-open-git-yourself), especially the big insight: a branch is just a text file holding one commit hash.
 
 ---
 
@@ -114,6 +114,8 @@ git branch -d add-median
 - **`git branch -d add-median`** — deletes the local sticky note. Because of the squash, Git may say the branch is "not fully merged" (the squashed commit has a new hash, different from your 2 original commits). Since you know it was merged on GitHub, `git branch -D add-median` is safe here.
 
 ---
+
+> **Git ends here.** Now all you need to do is use it in real projects, and research and learn more as you realize you need it.
 
 ## Done when
 
