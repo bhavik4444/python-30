@@ -1,114 +1,124 @@
-# python-30
+# python-30 lectures
 
-A session-by-session path from "I can program" to fluent, professional Python for machine learning.
+Thirty lectures that take you from "I know some Python" to writing, reading and shipping Python the way ML engineers do. Each lecture teaches one connected set of ideas and ends with a problem set you solve yourself.
 
-It assumes you already program. The sessions cover idiomatic Python, what happens under the hood, and the tools real teams use, and each one ends with code committed to this repo.
+## How to use a lecture
 
-The goal is Python so familiar that reading ML code feels like reading the math behind it.
+Each lecture takes about 1.5 hours: roughly 40 minutes for the concepts and 50 minutes for the problem set. A few run 1.75-2 hours, and each lecture's header says so. The whole course is about 50 hours. The two capstone sessions are bigger (2-3 hours each), so split them over two sittings if you like.
 
-## Who this is for
+1. Read the lecture with a terminal open next to it. Type every example into `uv run python` (the REPL) or a scratch file and run it. Reading code without running it builds much less skill.
+2. Answer the "Check yourself" questions before opening the answers.
+3. Solve the problem set in `psets/psetNN/` (for example `psets/pset07/`). You write all of the code. AI autocomplete stays off.
+4. Run that pset's tests with `uv run pytest psets/psetNN`.
+5. Commit with a clear message, for example `git commit -m "Solve pset 7: Matrix class"`.
+6. Get your solution reviewed by a mentor, a peer or an AI assistant: style, correctness, edge cases and performance. Ask for a review, not for a rewrite.
 
-### Good fit if you
+A lecture is finished when its problem set is committed, not when you've read it.
 
-- Already know at least one language (C, Java, C++, JavaScript…) and are comfortable with variables, loops, functions, recursion and basic data structures
-- Have written some Python (CS50P or a few scripts, say) but don't feel fluent
-- Are starting machine learning (Andrew Ng's ML Specialization, fast.ai, a university ML course) and keep getting slowed down by NumPy shapes, idioms or tooling
-- Want to know how Python is used in industry: environments, Git workflow, testing, linting and CI, along with the syntax
+If an ML course you're taking needs plotting or pandas before you get there, you can read the teaching parts of Lecture 14 (Matplotlib, which builds on Lectures 9-13) and then Lecture 27 (pandas, which builds on Lectures 5-14) early. Do their problem sets in order, because those use code from your earlier problem sets.
 
-### Not a good fit if you
+## Conventions
 
-- Are new to programming. Start with [CS50x](https://cs50.harvard.edu/x/) or [CS50P](https://cs50.harvard.edu/python/) and come back afterwards.
-- Want a video course to watch. Every session here is something you write.
-- Are looking for deep learning or PyTorch. This is the groundwork that comes before them.
+- Code blocks that start with `>>>` are REPL sessions. Type the line after `>>>` and you should see the output shown below it.
+- Other Python blocks are complete snippets you can paste into a file and run.
+- `$` at the start of a line means a shell command (don't type the `$`).
+- Each problem set says exactly which files to create and which function names to use, so your tests and reviews line up with the lecture.
+- Test one pset folder at a time: `uv run pytest psets/pset07`, not `uv run pytest psets`. Several psets reuse module names (`matrix.py` appears in psets 7, 9 and 19), and Python caches modules by name, so one run over all folders can test the wrong file. Lecture 5 explains why, and Lecture 22 removes the duplication.
+- Give test files names that say what they test (`test_matrix.py`, not `test.py`).
+- Libraries are added when a lecture first needs them, with `uv add`: matplotlib (14), mypy (20), pre-commit (22), pytest-cov and hypothesis (23), httpx and python-dotenv (25), pandas and ipykernel (27), scikit-learn (28).
+- Every code example in these lectures was run on Python 3.12, NumPy 2.5, pandas 3.1 and scikit-learn 1.10. If your output differs slightly (a random number, the last digit of a float), check your versions before assuming you made a mistake.
 
-## How it works
+## The four threads
 
-- There are about 30 sessions of 50-90 minutes each, done in order. There are no dates, so go at your own pace.
-- Every session ends with a commit to this repo. A session without a commit isn't finished.
-- You write the code. Turn off Copilot or other AI autocomplete, and use AI only to review code you've already written or to get a hint.
-- If you can write a session's exit task from memory in 15 minutes, commit it and move on.
-- From the NumPy sessions onwards, each session ends with a 10-minute drill: take a snippet from an ML lab or a library and explain every line, including every array shape.
+Some problems continue across lectures, so your code grows with you:
 
-## Sessions
+- **The tokenizer thread** (Lectures 6, 15, 17, 19, 22, 25): you split text into tokens with regular expressions, then count them, build a vocabulary, generate text with a bigram model, stream tokens lazily, and turn token ids into training examples for next-token prediction. That last step is the start of how GPT-style models are trained.
+- **The Matrix thread** (Lectures 7, 9, 19, 22): you build a pure-Python `Matrix` class, race it against NumPy, then give it real operators (`A @ B`, `A + B`, `A[i, j]`).
+- **The ML thread** (Lectures 11-14, 16, 26, 28-30): k-nearest neighbours, softmax and cross-entropy, linear regression three ways, PCA, gradient checking, attention with einsum, scikit-learn pipelines, and finally your own ML library.
+- **The package thread** (Lectures 22-25, 29-30): your reusable code moves into the `python_30` package in `src/`, gets tests, linting, CI and a command-line tool. The capstone repeats all of this for a new library, `tinyml`.
 
-NumPy comes early because ML courses need it right away. The advanced Python and team tooling build on it afterwards.
+## The course
 
-| # | Session | Exit output |
-|---|---|---|
-| **Setup & Git** | | |
-| 1 | Environment setup: uv, `pyproject.toml`, lockfiles, VS Code, debugger | This repo on GitHub, reproducible with `uv sync` |
-| 2 | Git like a team: commits, branches, PRs, merge conflicts | A PR merged and a conflict resolved |
-| **Fast revision** | | |
-| 3 | Functions, conditionals, loops (CS50P psets 0-2) | 6+ solutions from memory |
-| 4 | Exceptions, libraries, `sys.argv`, `__main__` (psets 3-4) | 4+ solutions |
-| 5 | pytest, file I/O, `csv`, `pathlib` (psets 5-6) | Solutions with tests |
-| 6 | Regex, classes, properties (psets 7-8) | Solutions and one tested class |
-| **Bridge to NumPy** | | |
-| 7 | Everything is an object, attributes vs methods, how `import` works | Demo scripts and a 2-module mini package |
-| **NumPy core** | | |
-| 8 | The ndarray: dtype, shape, reshape, views vs copies | numpy-100 #1-20 |
-| 9 | Indexing: slicing, boolean masks, fancy indexing | numpy-100 #21-40 |
-| 10 | Broadcasting | One-line pairwise distance matrix |
-| 11 | Axes, reductions, vectorization | 3 loops vectorized, with speedups measured |
-| **Pythonic Python** | | |
-| 12 | Data model: mutability, `is` vs `==`, copies, hashability | `gotchas.py` with asserts |
-| 13 | Comprehensions, unpacking, `collections`, `heapq`, `bisect` | 5 C solutions rewritten idiomatically |
-| 14 | Functions in depth: `*args`, closures, scope, `functools` | Closure counter, cached Fibonacci timed |
-| 15 | Iterators, generators, `itertools` | A `minibatches(X, y, size)` generator |
-| 16 | Decorators and context managers | `@timer`, `@retry`, `timed()`, all tested |
-| 17 | OOP the Python way: dunder methods, `__call__`, ABCs | A tested `Vector` class |
-| 18 | `dataclasses`, `Enum`, type hints, `Protocol` | Typed config, clean under mypy/Pylance |
-| 19 | Errors, logging, debugging | A script moved from `print` to `logging` |
-| **Linear algebra** | | |
-| 20 | `np.linalg`: `solve` vs `inv`, `lstsq`, `eig`, `svd` | PCA from scratch, compared with scikit-learn |
-| **Working like a team** | | |
-| 21 | Packaging: `src/` layout, imports, entry points | Repo installable as a package with a CLI |
-| 22 | Code quality: Ruff and pre-commit | Clean repo, checked on every commit |
-| 23 | Testing like a team: fixtures, coverage, testing numerical code | 80%+ coverage |
-| 24 | CI: GitHub Actions, branch protection, code review | Green CI badge |
-| 25 | Files, JSON, APIs, config, secrets | API-to-JSON script using `.env` |
-| 26 | CLIs, and scripts vs notebooks | A CLI with 2 subcommands |
-| **Data stack** | | |
-| 27 | NumPy random, stats, `einsum` | A simulation that matches theory |
-| 28 | Pandas for cleaning data | Tested CSV → `X, y` function |
-| 29 | Matplotlib (object API) | 2×2 figure including a decision boundary |
-| **Capstone: `tinyml`** | | |
-| 30 | Linear regression, scaler and metrics in pure NumPy, built through Issues, PRs and CI | Tests matching scikit-learn to within 1e-4 |
-| 31 | Logistic regression with L2, minibatch training, demo notebook, `v0.1.0` release | A public, documented ML package |
+### Unit 1: Your workshop
 
-## Getting started
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 1 | [Environments, uv and VS Code](01-environments-uv-vscode.md) | Creating the course repository, how `import` finds packages, what a virtual environment really is, `pyproject.toml` vs `uv.lock`, the debugger | Interpreter forensics, dependency forensics, a debugger bug hunt |
+| 2 | [Git and GitHub like a team](02-git-and-github.md) | Snapshots, staging, commits, branches, merging, conflicts, rebase, remotes, undoing, pull requests, `.gitignore` | A full branch, conflict, rebase and undo lab; python-30 on GitHub through a real pull request |
 
-You need [uv](https://docs.astral.sh/uv/), Git, and VS Code or any other editor.
+### Unit 2: The core language, refreshed and deepened
 
-```bash
-git clone https://github.com/bhavik4444/python-30.git
-cd python-30
-uv sync            # creates .venv with the exact locked versions
-uv run pytest      # run the tests
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 3 | [Values, control flow and functions](03-values-control-flow-functions.md) | int and float behaviour, strings, truthiness, `match`, lists, tuples, dicts and sets, Pythonic loops, functions, type hints | Readable sizes, run-length encoding, password feedback, anagram groups |
+| 4 | [Errors, modules and real programs](04-errors-modules-programs.md) | How exceptions travel, EAFP, separating logic from I/O, `import`, `__main__`, `sys.argv` | A unit-converter CLI, a dice-notation roller, an EAFP refactor |
+| 5 | [Testing and files](05-testing-and-files.md) | pytest, parametrize, `raises`, `approx`, text files, encodings, `pathlib`, CSV, JSON | Gradebook: CSV in, JSON report out, fully tested |
+| 6 | [Text and regular expressions](06-text-and-regex.md) | String methods vs regex, groups, named groups, `findall`, `sub`, compiled patterns, text vs bytes and UTF-8 | A GPT-style pre-tokenizer, a log analyzer, a redactor |
+| 7 | [Classes and objects](07-classes-and-objects.md) | `__init__`, `self`, instance vs class attributes, `@property`, `@classmethod` | A Temperature class and a pure-Python Matrix class |
+
+### Unit 3: How Python really works
+
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 8 | [Names, objects and mutability](08-names-objects-mutability.md) | Names vs objects, aliasing, mutability, copies, how arguments are passed, hashing, reading library source | Predict-then-verify, fix four aliasing bugs, write your own deep copy |
+
+### Unit 4: Thinking in arrays
+
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 9 | [NumPy arrays](09-numpy-arrays.md) | Why NumPy is fast, dtype, shape, strides, creating and reshaping arrays, views vs copies | Shape forensics, an image as an array, Matrix vs NumPy race |
+| 10 | [Indexing, masks and views](10-numpy-indexing.md) | Slicing, boolean masks, fancy indexing, `np.where`, NaN handling | Sensor data cleanup |
+| 11 | [Broadcasting](11-numpy-broadcasting.md) | The broadcasting rules, `(n,)` vs `(n, 1)`, normalising features, pairwise distances | k-nearest neighbours from scratch, no loops |
+| 12 | [Axes, reductions and vectorization](12-numpy-axes-vectorization.md) | `axis`, `keepdims`, `argmax`, sorting, ufuncs, timing, numerical stability | Stable softmax and cross-entropy, loop-to-vector conversions |
+| 13 | [Linear algebra with NumPy](13-numpy-linear-algebra.md) | `@`, `solve` vs `inv`, `lstsq`, eigendecomposition, SVD, gradient descent, saving arrays | Linear regression three ways, PCA two ways |
+| 14 | [Matplotlib: seeing your data](14-matplotlib.md) | Figure and Axes, the object API, scatter, histograms, `contourf`, subplots | An ML dashboard of your previous results |
+
+### Unit 5: Writing Python like an expert
+
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 15 | [Comprehensions, unpacking and collections](15-comprehensions-collections.md) | Comprehensions, generator expressions, star-unpacking, `Counter`, `defaultdict`, `deque`, `heapq`, `bisect` | Idiom gym, a bigram text generator |
+| 16 | [Functions in depth](16-functions-in-depth.md) | Parameter kinds, `*args`/`**kwargs`, scope, closures, `nonlocal`, `partial`, `lru_cache` | Numerical gradient checking, closures with state, memoized recursion |
+| 17 | [Iterators and generators](17-iterators-generators.md) | The iteration protocol, `yield`, lazy pipelines, `itertools` | A minibatch generator, a streaming token counter, n-grams |
+| 18 | [Decorators and context managers](18-decorators-context-managers.md) | Decorators as closures, `functools.wraps`, decorators with arguments, `with` and `contextlib` | `@timer`, `@retry`, `@count_calls`, a `Timer` context manager |
+| 19 | [Protocols and dunder methods](19-protocols-dunder-methods.md) | How Python calls `__len__`, `__getitem__`, `__add__`, `__matmul__`, `__call__`; duck typing; ABCs | Matrix v2 with real operators, a next-token dataset |
+| 20 | [Dataclasses, enums and type hints](20-dataclasses-enums-typing.md) | `@dataclass`, `field`, `frozen`, `Enum`, type hints, generics, `Protocol`, mypy | A validated training config, mypy-clean modules |
+| 21 | [Exceptions, logging and debugging in depth](21-exceptions-logging-debugging.md) | Exception design, chaining, the logging system, warnings, debugger techniques, profiling | Debug, repair and profile a broken data pipeline |
+
+### Unit 6: Working like a professional team
+
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 22 | [From scripts to a package](22-packaging-ruff-precommit.md) | The `src/` layout, imports in packages, entry points, Ruff, pre-commit | Move your reusable code into `python_30` |
+| 23 | [Testing like a team](23-testing-like-a-team.md) | Fixtures, `conftest.py`, `tmp_path`, `monkeypatch`, coverage, property-based tests | A test suite for `python_30` with 85%+ coverage |
+| 24 | [CI and the pull-request workflow](24-ci-and-pull-requests.md) | GitHub Actions, branch protection, PR templates, code review, versions and releases | CI for python-30, a failing PR fixed, release v0.1.0 |
+| 25 | [Command-line tools, config and HTTP](25-cli-config-http.md) | `argparse` subcommands, exit codes, environment variables, secrets, `httpx`, testing without the network, threads for I/O | A `python-30` CLI that analyses text and queries the GitHub API concurrently |
+
+### Unit 7: The data stack
+
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 26 | [Randomness, simulation and einsum](26-randomness-simulation-einsum.md) | Seeds and generators, Monte Carlo, the central limit theorem, bootstrap, `np.einsum` | CLT simulations, a bootstrap interval, attention with einsum |
+| 27 | [pandas and notebooks](27-pandas-and-notebooks.md) | Series and DataFrames, selection, missing data, `groupby`, copy-on-write, Jupyter habits | Explore the penguins dataset; a tested loader |
+| 28 | [scikit-learn: the API every ML library copies](28-scikit-learn.md) | Estimators, `fit`/`transform`/`predict`, pipelines, leakage, cross-validation, metrics | Your own sklearn-compatible scaler; a full penguins pipeline |
+
+### Unit 8: Capstone
+
+| # | Lecture | You learn | Problem set |
+|---|---|---|---|
+| 29 | [Capstone part 1: tinyml foundations](29-capstone-tinyml-part-1.md) | Designing a library, issues and PRs, testing against a reference | Base class, scaler, metrics, linear regression, CI |
+| 30 | [Capstone part 2: logistic regression and release](30-capstone-tinyml-part-2.md) | Logistic regression with L2, minibatch training, documentation, releases | Logistic regression, a demo notebook, release v0.1.0 |
+
+## Folder layout
+
+```text
+python-30/
+├── lecture/            # these lectures
+├── psets/              # your problem-set solutions, one folder per lecture
+│   ├── pset03/
+│   └── ...
+├── src/python_30/      # your reusable package (grows from Lecture 22)
+├── tests/              # package tests (from Lecture 23)
+├── pyproject.toml
+└── uv.lock
 ```
-
-To follow the course yourself, fork this repo or start your own from session 1.
-
-## Resources
-
-All free, apart from the optional book.
-
-- [CS50P](https://cs50.harvard.edu/python/) for the revision problem sets
-- [Python tutorial](https://docs.python.org/3/tutorial/), the official reference
-- [uv docs](https://docs.astral.sh/uv/) · [Ruff docs](https://docs.astral.sh/ruff/) · [pytest docs](https://docs.pytest.org/)
-- [Pro Git book](https://git-scm.com/book/en/v2), chapters 1-3
-- [NumPy beginners guide](https://numpy.org/doc/stable/user/absolute_beginners.html) · [Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html) · [100 NumPy exercises](https://github.com/rougier/numpy-100)
-- [Kaggle Learn: Pandas](https://www.kaggle.com/learn/pandas) · [Matplotlib quick start](https://matplotlib.org/stable/users/explain/quick_start.html)
-- *Fluent Python* by Luciano Ramalho (optional book)
-
-## Progress
-
-- [ ] Setup & Git (1-2)
-- [ ] Fast revision (3-6)
-- [ ] Bridge to NumPy (7)
-- [ ] NumPy core (8-11)
-- [ ] Pythonic Python (12-19)
-- [ ] Linear algebra (20)
-- [ ] Working like a team (21-26)
-- [ ] Data stack (27-29)
-- [ ] Capstone `tinyml` (30-31)
