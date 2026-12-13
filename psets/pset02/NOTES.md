@@ -1,0 +1,1 @@
+learned git basics like merging branching rebase and how to handle conflicts and move across commits
