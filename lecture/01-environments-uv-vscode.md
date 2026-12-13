@@ -358,5 +358,5 @@ Done when:
 
 - [x] `whereami.py` runs under both interpreters without crashing
 - [x] `NOTES.md` answers every question in problems 1-3
-- [ ] `moving_average` returns correct results and rejects bad windows
-- [ ] You can explain what a venv is in one sentence
+- [x] `moving_average` returns correct results and rejects bad windows
+- [x] You can explain what a venv is in one sentence

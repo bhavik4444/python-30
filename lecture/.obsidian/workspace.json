@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-environments-uv-vscode.md",
+                "file": "02-git-and-github.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01-environments-uv-vscode"
+              "title": "02-git-and-github"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "01-environments-uv-vscode.md",
+                "file": "02-git-and-github.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "01-environments-uv-vscode.md",
+                "file": "02-git-and-github.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "01-environments-uv-vscode.md",
+                "file": "02-git-and-github.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -191,7 +191,9 @@
   "active": "d20081d53483b4e1",
   "lastOpenFiles": [
     "03-values-control-flow-functions.md",
+    "02-git-and-github.md",
     "01-environments-uv-vscode.md",
+    "09-numpy-arrays.md",
     "17-iterators-generators.md"
   ]
 }

@@ -288,13 +288,14 @@ Two things surprise everyone:
 
 1. None. A branch is a ref file holding an existing commit hash, not an object.
 2. A merge commit appears when both branches have commits the other lacks (a three-way merge). If the current branch hasn't moved since the other branch split off, Git fast-forwards instead and creates no commit.
-3. `git revert <hash>`. It adds a new commit that reverses the change, so it doesn't rewrite history that others may already have.
-
+3. `git revert `. It adds a new commit that reverses the change, so it doesn't rewrite history that others may already have.
 </details>
+
 
 ## Problem set 2
 
-Problems 1-4 happen in a throwaway repository so you can make a mess freely. Problem 5 uses your real python-30 repo.
+
+Problems 1–4 happen in a throwaway repository so you can make a mess freely. Problem 5 uses your real `python-30` repo.
 
 ```bash
 $ mkdir /tmp/git-lab && cd /tmp/git-lab && git init -b main
@@ -333,22 +334,22 @@ Keep notes as you go. You'll copy them into `psets/pset02/NOTES.md` in problem 5
 
 ### Problem 5: python-30 on GitHub, and a real pull request
 
-In python-30:
+In `python-30`:
 
 1. Extend `.gitignore` to match section 10. Create a file `.env` containing `SECRET=abc` and confirm `git status` doesn't list it. Commit the `.gitignore` change on `main`.
 2. Put the repository on GitHub with `gh` (section 7). Open the repository page and check that `.env` and `.venv/` are not there.
-3. `git switch -c pset02-notes`.
-4. Create `psets/pset02/NOTES.md` containing your notes and answers from problems 1-4. Write it in two separate commits (for example, problems 1-2, then 3-4). Make the second commit with `git add -p`. (It only works on files Git already tracks, which is why it can't be the first.)
-5. `git push -u origin pset02-notes`.
+3. Run `git switch -c pset02-notes`.
+4. Create `psets/pset02/NOTES.md` containing your notes and answers from problems 1–4. Write it in two separate commits (for example, problems 1–2, then 3–4). Make the second commit with `git add -p`. (It only works on files Git already tracks, which is why it can't be the first.)
+5. Run `git push -u origin pset02-notes`.
 6. On GitHub, open a pull request. Write a description of what it adds. Read your own diff in the *Files changed* tab.
 7. Merge with **Squash and merge** and delete the branch on GitHub.
 8. Locally: `git switch main && git pull --prune`. (`--prune` also removes `origin/pset02-notes`, your copy of the branch you deleted on GitHub.) Then run `git branch -d pset02-notes`: it **refuses**, saying the branch is not fully merged. Squash-merging created a brand-new commit on `main`, so your branch's commits are not in `main`'s history. Check that the content arrived (`git log -1 --stat`), then delete the branch with `git branch -D pset02-notes` (capital D forces it). Write this explanation in your own words at the end of `NOTES.md`, in a final small commit straight to `main`, and push it.
 
-Done when:
+### Done when:
 
 - [ ] `NOTES.md` traces HEAD to blob and explains the shared blob hash
 - [ ] Your notes include a graph with a two-parent merge commit, and the rebased graph
 - [ ] You resolved one conflict and aborted another
 - [ ] You recovered commits with `reflog`
-- [ ] python-30 is on GitHub without `.env` or `.venv/`
+- [ ] `python-30` is on GitHub without `.env` or `.venv/`
 - [ ] Pset 2 reached `main` through a squash-merged pull request
